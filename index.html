@@ -11,7 +11,7 @@
 input,select,textarea,button{font:inherit;color:var(--tx);background:var(--el);border:1px solid var(--bd);border-radius:8px;padding:6px 9px;width:100%;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--ac)}input[type=color]{padding:2px;height:34px}input[type=range]{padding:0;accent-color:var(--ac)}input[type=file]{font-size:12px}
 button{width:auto;cursor:pointer;white-space:nowrap}button:hover{border-color:var(--ac)}button.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;font-weight:600;color:#fff}select{width:auto}
-.app{display:grid;grid-template-columns:290px 1fr 280px;grid-template-rows:1fr 262px;grid-template-areas:"l m r" "t t t";height:calc(100dvh - 52px - env(safe-area-inset-top))}
+.app{display:grid;grid-template-columns:290px 1fr 280px;grid-template-rows:1fr 300px;grid-template-areas:"l m r" "t t t";height:calc(100dvh - 52px - env(safe-area-inset-top))}
 .pan{background:var(--pn);overflow:auto;padding:12px}#left{grid-area:l;border-right:1px solid var(--bd)}#right{grid-area:r;border-left:1px solid var(--bd)}
 .mid{grid-area:m;display:flex;flex-direction:column;min-width:0;padding:10px;gap:8px}
 .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#14171f 0 25%,#10131a 0 50%) 0 0/20px 20px;border-radius:12px;border:1px solid var(--bd);overflow:hidden}
@@ -24,7 +24,7 @@ textarea{min-height:110px;font:12px/1.4 ui-monospace,monospace;resize:vertical}.
 .tl{grid-area:t;background:var(--pn);border-top:1px solid var(--bd);display:flex;flex-direction:column;min-width:0}
 .tlh{display:flex;gap:6px;padding:7px 10px;align-items:center;flex-wrap:wrap}.tlh button{padding:4px 10px;font-size:12px}.tlh input{width:90px}
 .tlw{display:flex;flex:1;min-height:0;padding:0 10px 8px}.tlb{width:54px;flex:none;font-size:11px;color:var(--mu)}.tlb div{height:40px;line-height:40px}.tlb div:first-child{height:24px}
-#sc{flex:1;overflow-x:auto;overflow-y:hidden}#tk{position:relative;height:184px;touch-action:none;background:repeating-linear-gradient(#151925 0 40px,#10131b 40px 80px) 0 24px/100% 160px no-repeat;cursor:pointer}
+#sc{flex:1;overflow-x:auto;overflow-y:hidden}#tk{position:relative;height:224px;touch-action:none;background:repeating-linear-gradient(#151925 0 40px,#10131b 40px 80px) 0 24px/100% 200px no-repeat;cursor:pointer}
 #rul i{position:absolute;top:6px;font:10px ui-monospace,monospace;color:var(--mu);border-left:1px solid var(--bd);padding-left:3px;height:14px;font-style:normal}
 #ph{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 6px #fff8;pointer-events:none;z-index:4}#ph::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:#fff}
 .clip{position:absolute;height:34px;border-radius:7px;font-size:11px;color:#fff;overflow:hidden;display:flex;align-items:center;cursor:grab;background-size:cover;background-position:center;border:1px solid #0008;text-shadow:0 1px 3px #000}
@@ -32,13 +32,21 @@ textarea{min-height:110px;font:12px/1.4 ui-monospace,monospace;resize:vertical}.
 .clip.on{outline:2px solid #fff;z-index:2}.clip u{position:absolute;top:0;bottom:0;width:9px;background:#fff3;cursor:ew-resize}.clip u.l{left:0}.clip u.r{right:0}
 #bar{height:3px;background:var(--bd)}#bar i{display:block;height:100%;width:0;background:var(--ok)}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--el);border:1px solid var(--bd);padding:9px 16px;border-radius:10px;transition:.25s;z-index:9}#toast.on{transform:translateX(-50%)}
-@media(max-width:900px){.app{display:block;height:auto}.mid{height:62vh}.tl{height:262px}#left,#right{border:0;border-top:1px solid var(--bd)}.ttl{max-width:90px}}
+@media(max-width:900px){.app{display:block;height:auto}.mid{height:62vh}.tl{height:300px}#left,#right{border:0;border-top:1px solid var(--bd)}.ttl{max-width:90px}}
 </style></head><body>
 <header class="top"><div class="logo"><i></i>Studio</div><input id="title" class="ttl" aria-label="Title"><select id="ar2" aria-label="Aspect"><option>9:16</option><option>16:9</option><option>1:1</option></select><div class="sp"></div><button id="bUn">↶</button><button id="bRe">↷</button><button id="bExp" class="p">Export</button></header>
 <div class="app">
 <aside class="pan" id="left">
-<div class="tabs"><button class="on" data-t="t1">Add</button><button data-t="t2">AI Script</button><button data-t="t3">Import</button></div>
-<div id="t1"><label>Media (image / video / audio)</label><input type="file" id="up" accept="image/*,video/*,audio/*">
+<div class="tabs"><button class="on" data-t="t4">Audio</button><button data-t="t1">Add</button><button data-t="t2">AI</button><button data-t="t3">Import</button></div>
+<div id="t4"><label>Audio file</label><input type="file" id="av" accept="audio/*">
+<label>Visualizer</label><select id="vz" style="width:100%"><option value="bars">Bars</option><option value="wave">Wave</option><option value="circle">Circle</option><option value="none">None</option></select>
+<div class="g"><div><label>Background</label><input id="vbg" type="color" value="#0b1020"></div><div><label>Visual color</label><input id="vfg" type="color" value="#7c5cff"></div></div>
+<label>Background image (optional)</label><input type="file" id="vimg" accept="image/*">
+<label>Title</label><input id="vtt" placeholder="Video title">
+<label>Captions (prottek line = ekta caption)</label><textarea id="vcap" style="min-height:130px;font:inherit" placeholder="Audio te ja bola hoyeche seta line by line likhun..."></textarea>
+<div class="row"><button class="p" id="bAV">Create video</button></div>
+<p class="hint">Audio er lomba onujayi video toiry hobe. Caption gulo line er boro-chhoto onujayi shomoy pabe. Tarpor timeline e shob edit kora jabe.</p></div>
+<div id="t1" class="hide"><label>Media (image / video / audio)</label><input type="file" id="up" accept="image/*,video/*,audio/*">
 <div class="row"><button id="bText" class="p">+ Text</button><button id="bCol">+ Color clip</button></div>
 <label>Pexels API key (auto images)</label><input id="key" type="password" placeholder="optional"><div class="row"><button id="bAuto">Auto-fill images</button></div>
 <p class="hint">Space = play · S = split · Del = delete · Ctrl+Z/Y = undo/redo. Text preview te drag kore move korun.</p></div>
@@ -51,7 +59,7 @@ textarea{min-height:110px;font:12px/1.4 ui-monospace,monospace;resize:vertical}.
 <main class="mid"><div class="stage"><canvas id="cv"></canvas></div>
 <div class="tr"><button id="bPlay" class="p" style="min-width:90px">▶ Play</button><button id="bStop">■</button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"><span id="tm"></span></div></main>
 <aside class="pan" id="right"><p id="noSel" class="hint">Timeline ba preview theke clip select korun.</p>
-<div class="ty text media audio"><h3 style="margin-top:0">Timing</h3><div class="g"><div><label>Start (s)</label><input data-k="start" type="number" min="0" step="0.1"></div><div><label>Duration (s)</label><input data-k="dur" type="number" min="0.3" step="0.1"></div></div></div>
+<div class="ty text media audio viz"><h3 style="margin-top:0">Timing</h3><div class="g"><div><label>Start (s)</label><input data-k="start" type="number" min="0" step="0.1"></div><div><label>Duration (s)</label><input data-k="dur" type="number" min="0.3" step="0.1"></div></div></div>
 <div class="ty text"><h3>Text</h3><label>Content</label><textarea data-k="text" style="min-height:60px;font:inherit"></textarea>
 <div class="g"><div><label>Color</label><input data-k="color" type="color"></div><div><label>Size</label><input data-k="size" type="range" min="16" max="180"></div>
 <div><label>Font</label><select data-k="font"><option value="system-ui">Modern</option><option value="Georgia,serif">Serif</option><option value="'Arial Black',Impact,sans-serif">Bold</option><option value="ui-monospace,monospace">Mono</option></select></div>
@@ -62,14 +70,15 @@ textarea{min-height:110px;font:12px/1.4 ui-monospace,monospace;resize:vertical}.
 <label>Image keyword</label><input data-k="keyword"><label>Narration</label><textarea data-k="narration" style="min-height:60px;font:inherit"></textarea>
 <label style="display:flex;gap:8px;align-items:center;text-transform:none"><input type="checkbox" id="narr" style="width:auto">Voice preview</label>
 <label>Replace media</label><input type="file" id="rep" accept="image/*,video/*"><div class="row"><button id="bClr">Remove media</button></div></div>
+<div class="ty viz"><h3>Visualizer</h3><div class="g"><div><label>Style</label><select data-k="style"><option>bars</option><option>wave</option><option>circle</option><option>none</option></select></div><div><label>Color</label><input data-k="color" type="color"></div></div><label>Vertical position</label><input data-k="y" type="range" min="0.1" max="0.95" step=".01"></div>
 <div class="ty audio"><h3>Audio</h3><label>Volume</label><input data-k="vol" type="range" min="0" max="1" step=".05"></div>
 </aside>
 <footer class="tl"><div class="tlh"><button id="bT2">+ Text</button><button id="bSplit">✂ Split</button><button id="bDup">Duplicate</button><button id="bDel">Delete</button><span class="hint" style="margin-left:auto">Zoom</span><input type="range" id="zm" min="20" max="140" value="50"></div>
-<div class="tlw"><div class="tlb"><div></div><div>Video</div><div>Text</div><div>Text 2</div><div>Audio</div></div><div id="sc"><div id="tk"><div id="rul"></div><div id="ph"></div></div></div></div><div id="bar"><i></i></div></footer></div>
+<div class="tlw"><div class="tlb"><div></div><div>Video</div><div>Text</div><div>Text 2</div><div>Audio</div><div>Effect</div></div><div id="sc"><div id="tk"><div id="rul"></div><div id="ph"></div></div></div></div><div id="bar"><i></i></div></footer></div>
 <div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id),q=s=>document.querySelectorAll(s),cv=$('cv'),ctx=cv.getContext('2d'),OFF=8,RH=40,RUL=24;
-let P,sel=null,PX=50,T=0,playing=false,t0=0,onEnd=null,exp=false,actx,dst,hist=[],fut=[],lastNar=null,drag=null,lastSnap=0;
+let P,sel=null,PX=50,T=0,playing=false,t0=0,onEnd=null,exp=false,actx,dst,hist=[],fut=[],lastNar=null,drag=null,lastSnap=0,an=null;
 const SAMPLE={title:"Sundarban",aspect_ratio:"9:16",scenes:[
 {duration_sec:4,narration:"Sundarban holo bishher boro mangrove bon.",on_screen_text:"Sundarban",image_keyword:"sundarban mangrove forest",text_style:{position:"center",color:"#FFFFFF",size:72,animation:"zoom_in"},image_motion:"zoom_in",background_color:"#0B3D2E"},
 {duration_sec:5,narration:"Ekhane royal Bengal tiger bash kore.",on_screen_text:"Royal Bengal Tiger",image_keyword:"bengal tiger",text_style:{position:"bottom",color:"#FFD166",size:54,animation:"slide_up"},image_motion:"pan_left",background_color:"#14532D"},
@@ -84,7 +93,7 @@ const mkMedia=o=>Object.assign({type:'media',row:0,start:0,dur:4,offset:0,color:
 const mkText=o=>Object.assign({type:'text',row:1,start:0,dur:3,text:'New text',x:.5,y:.5,size:56,color:'#ffffff',font:'system-ui',anim:'fade_in'},o);
 
 // tabs
-q('.tabs button').forEach(b=>b.onclick=()=>{q('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['t1','t2','t3'].forEach(t=>$(t).classList.toggle('hide',t!==b.dataset.t))});
+q('.tabs button').forEach(b=>b.onclick=()=>{q('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['t4','t1','t2','t3'].forEach(t=>$(t).classList.toggle('hide',t!==b.dataset.t))});
 
 // AI script -> timeline
 $('bGen').onclick=()=>{const L=$('lang').value,D=$('dur').value;
@@ -123,6 +132,13 @@ ctx.save();ctx.globalAlpha=Math.max(0,al);ctx.fillStyle=c.color;ctx.fillRect(0,0
 if(w0){const k=lp/c.dur,m=c.motion;let z=1,px=0;if(m==='zoom_in')z=1+.15*k;else if(m==='zoom_out')z=1.15-.15*k;else if(m==='pan_left'){z=1.15;px=(.5-k)*.1*W}else if(m==='pan_right'){z=1.15;px=(k-.5)*.1*W}
 const sc=Math.max(W/w0,H/h0)*z;ctx.drawImage(el,(W-w0*sc)/2+px,(H-h0*sc)/2,w0*sc,h0*sc);
 const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.3)');g.addColorStop(.5,'rgba(0,0,0,.05)');g.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}ctx.restore()}
+function drawViz(c,t){if(c.style==='none')return;const W=cv.width,H=cv.height,N=an?an.frequencyBinCount:128,d=new Uint8Array(N),w=new Uint8Array(an?an.fftSize:256).fill(128);
+if(an&&(playing||exp)){an.getByteFrequencyData(d);an.getByteTimeDomainData(w)}else for(let i=0;i<N;i++){d[i]=70+60*Math.sin(i*.4+1);w[i]=128+30*Math.sin(i*.2)}
+const cy=c.y*H;ctx.save();ctx.fillStyle=ctx.strokeStyle=c.color;ctx.shadowColor=c.color;ctx.shadowBlur=14;
+if(c.style==='bars'){const n=48,bw=W*.84/n;for(let i=0;i<n;i++){const v=d[Math.floor(i*N*.6/n)]/255,h=Math.max(4,v*H*.2);ctx.fillRect(W*.08+i*bw+bw*.15,cy-h,bw*.7,h)}}
+else if(c.style==='wave'){ctx.lineWidth=4;ctx.beginPath();for(let i=0;i<w.length;i++){const x=i/(w.length-1)*W,y=cy+(w[i]-128)/128*H*.14;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+else{const r=W*.2,n=64;ctx.lineWidth=4;ctx.lineCap='round';for(let i=0;i<n;i++){const a=i/n*Math.PI*2,v=d[Math.floor(i*N*.5/n)]/255,l=6+v*W*.12;ctx.beginPath();ctx.moveTo(W/2+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.lineTo(W/2+Math.cos(a)*(r+l),cy+Math.sin(a)*(r+l));ctx.stroke()}}
+ctx.restore()}
 function drawText(c,t){const W=cv.width,H=cv.height,lp=t-c.start,a=Math.min(1,lp/.6),e=1-Math.pow(1-a,3),fs=c.size*W/(W>H?900:540);let ta=1,dy=0,zs=1;
 if(c.anim==='fade_in')ta=e;else if(c.anim==='slide_up'){ta=e;dy=(1-e)*50}else if(c.anim==='zoom_in'){ta=e;zs=.7+.3*e}
 ctx.save();ctx.globalAlpha=ta;ctx.font=`800 ${fs}px ${c.font||'system-ui'}`;ctx.fillStyle=c.color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=14;ctx.shadowOffsetY=3;
@@ -130,7 +146,7 @@ const lines=[];let l='';c.text.split(/\s+/).filter(Boolean).forEach(w=>{const s=
 const cx=c.x*W,cy=c.y*H,lh=fs*1.25,y0=cy-(lines.length-1)*lh/2,mw=Math.max(0,...lines.map(s=>ctx.measureText(s).width));
 c._bb=[cx-mw/2-10,y0-lh/2-4,cx+mw/2+10,y0+(lines.length-1)*lh+lh/2+4];
 ctx.translate(cx,cy);ctx.scale(zs,zs);ctx.translate(-cx,-cy);lines.forEach((s,i)=>ctx.fillText(s,cx,y0+i*lh+dy));ctx.restore()}
-function frame(t){T=t;ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);active(t,'media').forEach(c=>drawMedia(c,t));active(t,'text').forEach(c=>drawText(c,t));
+function frame(t){T=t;ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);active(t,'media').forEach(c=>drawMedia(c,t));active(t,'viz').forEach(c=>drawViz(c,t));active(t,'text').forEach(c=>drawText(c,t));
 if(sel&&sel.type==='text'&&sel._bb&&!exp&&t>=sel.start&&t<sel.start+sel.dur){ctx.save();ctx.strokeStyle='#7c5cff';ctx.lineWidth=2;ctx.setLineDash([8,6]);const b=sel._bb;ctx.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);ctx.restore()}
 $('ph').style.left=OFF+t*PX+'px';$('tm').textContent=fmt(t)+' / '+fmt(total());$('seek').value=t/total()*1000}
 
@@ -151,7 +167,7 @@ $('seek').oninput=()=>{if(!exp)seekT($('seek').value/1000*total())};
 $('zm').oninput=e=>{PX=+e.target.value;tlr();frame(T)};
 
 // timeline
-const label=c=>c.type==='text'?c.text:c.type==='audio'?'♪ audio':c.kind==='video'?'▶ video':c.kind==='image'?'image':(c.keyword||'color');
+const label=c=>c.type==='text'?c.text:c.type==='viz'?'≈ '+c.style:c.type==='audio'?'♪ audio':c.kind==='video'?'▶ video':c.kind==='image'?'image':(c.keyword||'color');
 function tlr(){$('tk').style.width=OFF+(total()+3)*PX+'px';const tt=total()+3,st=PX>=90?1:PX>=45?2:5;let h='';for(let s=0;s<=tt;s+=st)h+=`<i style="left:${OFF+s*PX}px">${fmt(s)}</i>`;$('rul').innerHTML=h;
 q('.clip').forEach(e=>e.remove());
 P.clips.forEach((c,i)=>{const e=document.createElement('div');e.className='clip '+c.type+(c===sel?' on':'');e.dataset.i=i;e.style.cssText=`left:${OFF+c.start*PX}px;width:${Math.max(8,c.dur*PX-1)}px;top:${RUL+c.row*RH+3}px`;
@@ -200,7 +216,7 @@ function attach(c,f){const u=URL.createObjectURL(f),k=f.type.startsWith('video')
 if(k==='image'){e=new Image();e.onload=()=>{tlr();frame(T)}}
 else{e=document.createElement(k);e.preload='auto';
 if(k==='video'){e.muted=true;e.playsInline=true;e.addEventListener('seeked',()=>{if(!playing)frame(T)})}
-else{actx=actx||new AudioContext();dst=dst||actx.createMediaStreamDestination();const n=actx.createMediaElementSource(e);n.connect(actx.destination);n.connect(dst)}
+else{actx=actx||new AudioContext();dst=dst||actx.createMediaStreamDestination();if(!an){an=actx.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.8}const n=actx.createMediaElementSource(e);n.connect(actx.destination);n.connect(dst);n.connect(an)}
 e.onloadedmetadata=()=>{if(c._new){c.dur=e.duration;c._new=0}tlr();frame(T)}}
 e.src=u;c._el=e}
 $('up').onchange=e=>{const f=e.target.files[0];if(!f)return;edit(()=>{const a=f.type.startsWith('audio'),c=a?{type:'audio',row:3,start:0,dur:5,offset:0,vol:1,kind:'audio'}:mkMedia({start:T,motion:f.type.startsWith('video')?'none':'zoom_in'});c._new=1;attach(c,f);P.clips.push(c);sel=c});e.target.value=''};
@@ -212,6 +228,19 @@ const o=P.aspect_ratio==='16:9'?'landscape':P.aspect_ratio==='1:1'?'square':'por
 for(const c of P.clips){if(c.type!=='media'||c._el||!c.keyword)continue;try{const j=await(await fetch(`https://api.pexels.com/v1/search?per_page=1&orientation=${o}&query=${encodeURIComponent(c.keyword)}`,{headers:{Authorization:k}})).json(),p=j.photos&&j.photos[0];
 if(p)await new Promise(r=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{c._el=im;c.kind='image';n++;r()};im.onerror=r;im.src=p.src.large})}catch{toast('Network/API error');break}}
 tlr();frame(T);toast(n+' image add hoyeche')};
+
+// audio -> video
+$('bAV').onclick=async()=>{const f=$('av').files[0];if(!f)return toast('Age audio file din');
+const d=await new Promise(r=>{const a=new Audio(URL.createObjectURL(f));a.onloadedmetadata=()=>r(a.duration);a.onerror=()=>r(0)});
+if(!d||!isFinite(d))return toast('Audio duration pawa jayni');stop();snap();
+const bg=mkMedia({dur:d,color:$('vbg').value,motion:'zoom_in',fade:0}),vi=$('vimg').files[0];if(vi)attach(bg,vi);
+const au={type:'audio',row:3,start:0,dur:d,offset:0,vol:1,kind:'audio'};attach(au,f);
+const st=$('vz').value,cl=[bg,au];
+if(st!=='none')cl.push({type:'viz',row:4,start:0,dur:d,style:st,color:$('vfg').value,y:st==='circle'?.5:st==='wave'?.75:.86});
+const tt=$('vtt').value.trim();if(tt){cl.push(mkText({start:0,dur:Math.min(4,d),text:tt,y:.14,size:60}));P.title=tt;$('title').value=tt}
+const ls=$('vcap').value.split('\n').map(x=>x.trim()).filter(Boolean),wt=ls.map(x=>Math.max(8,x.length)),sum=wt.reduce((a,b)=>a+b,0);let t=0;
+ls.forEach((x,i)=>{const dur=wt[i]/sum*d;cl.push(mkText({row:2,start:t,dur,text:x,y:st==='circle'?.82:.45,size:44}));t+=dur});
+P.clips=cl;sel=null;tlr();insp();frame(0);save();toast('Video toiry! Play kore dekhun')};
 
 // export
 $('bExp').onclick=()=>{if(exp)return;stop();const mt=['video/mp4;codecs=avc1','video/webm;codecs=vp9','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
