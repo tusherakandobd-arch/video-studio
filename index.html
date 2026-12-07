@@ -41,7 +41,7 @@ textarea{min-height:110px;font:12px/1.4 ui-monospace,monospace;resize:vertical}.
 #drop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#0b0d12d9;border:3px dashed var(--ac);font-size:20px;font-weight:600;z-index:20;pointer-events:none}#drop.on{display:flex}
 @media(max-width:900px){#split{display:none}}
 </style></head><body>
-<header class="top"><div class="logo"><i></i>Studio</div><input id="title" class="ttl" aria-label="Title"><select id="ar2" aria-label="Aspect"><option>9:16</option><option>16:9</option><option>1:1</option></select><div class="sp"></div><button id="bNew">New</button><button id="bSave">Save</button><button id="bOpen">Open</button><input type="file" id="opn" accept=".json" class="hide"><button id="bUn">↶</button><button id="bRe">↷</button><button id="bExp" class="p">Export</button></header>
+<header class="top"><div class="logo"><i></i>Studio</div><input id="title" class="ttl" aria-label="Title"><select id="ar2" aria-label="Aspect"><option>9:16</option><option>16:9</option><option>1:1</option></select><div class="sp"></div><button id="bNew">New</button><button id="bSave">Save</button><button id="bOpen">Open</button><input type="file" id="opn" accept=".json" class="hide"><button id="bUn">↶</button><button id="bRe">↷</button><select id="qual" aria-label="Quality"><option value="720,30,10000000">720p · 30fps</option><option value="1080,30,20000000" selected>1080p · 30fps</option><option value="1080,60,30000000">1080p · 60fps</option><option value="1440,30,35000000">1440p · 30fps</option></select><select id="fmt" class="hide" aria-label="Format"><option value="mp4">MP4</option><option value="webm">WebM</option></select><button id="bExp" class="p">Export</button></header>
 <div class="app">
 <aside class="pan" id="left">
 <div class="tabs"><button class="on" data-t="t6">SRT</button><button data-t="t5">Text</button><button data-t="t4">Audio</button><button data-t="t1">Media</button><button data-t="t2">AI</button><button data-t="t3">Import</button></div>
@@ -166,7 +166,7 @@ $('bUn').onclick=()=>restore(hist,fut);$('bRe').onclick=()=>restore(fut,hist);
 
 // render
 function drawMedia(c,t){const W=cv.width,H=cv.height,lp=t-c.start;let al=1;if(c.fade>0)al=Math.min(1,c.start>0?lp/c.fade:1,(c.dur-lp)/c.fade);
-ctx.save();ctx.globalAlpha=Math.max(0,al);ctx.fillStyle=c.color;ctx.fillRect(0,0,W,H);const el=c._el,w0=el&&c.kind!=='audio'&&(el.videoWidth||el.naturalWidth),h0=el&&(el.videoHeight||el.naturalHeight);
+ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.globalAlpha=Math.max(0,al);ctx.fillStyle=c.color;ctx.fillRect(0,0,W,H);const el=c._el,w0=el&&c.kind!=='audio'&&(el.videoWidth||el.naturalWidth),h0=el&&(el.videoHeight||el.naturalHeight);
 if(w0){const k=lp/c.dur,m=c.motion;let z=1,px=0;if(m==='zoom_in')z=1+.15*k;else if(m==='zoom_out')z=1.15-.15*k;else if(m==='pan_left'){z=1.15;px=(.5-k)*.1*W}else if(m==='pan_right'){z=1.15;px=(k-.5)*.1*W}
 const sc=Math.max(W/w0,H/h0)*z;ctx.drawImage(el,(W-w0*sc)/2+px,(H-h0*sc)/2,w0*sc,h0*sc);
 const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.3)');g.addColorStop(.5,'rgba(0,0,0,.05)');g.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}else if(c.keyword&&!exp&&c.kind==='color'){ctx.fillStyle='rgba(255,255,255,.4)';ctx.font=`600 ${Math.round(W/24)}px system-ui`;ctx.textAlign='center';ctx.fillText('＋ '+c.keyword.slice(0,44),W/2,H*.1)}ctx.restore()}
@@ -195,7 +195,7 @@ on.forEach((c,e)=>{const want=(c.offset||0)+t-c.start;if(!playing){if(!e.paused)
 e.volume=Math.min(1,c.vol??1);if(e.paused||Math.abs(e.currentTime-want)>.35){e.currentTime=want;e.play().catch(()=>{})}})}
 function speak(c){speechSynthesis.cancel();if(P.clips.some(x=>x.type==='voice'))return;if(!c||!c.narration||!$('narr').checked||exp)return;const u=new SpeechSynthesisUtterance(c.narration);u.lang=$('lang').value==='English'?'en-US':'bn-BD';speechSynthesis.speak(u)}
 function tick(now){if(!playing)return;const t=(now-t0)/1000;if(t>=total()){stop();const f=onEnd;onEnd=null;f&&f();return}
-sync(t);syncBuf(t);const m=active(t,'media').pop();if(m!==lastNar){lastNar=m;speak(m)}frame(t);if(exp)$('bar').firstChild.style.width=t/total()*100+'%';
+sync(t);syncBuf(t);const m=active(t,'media').pop();if(m!==lastNar){lastNar=m;speak(m)}frame(t);if(exp){$('bar').firstChild.style.width=t/total()*100+'%';$('bExp').textContent='Recording '+Math.round(t/total()*100)+'%'}
 const sc=$('sc'),x=OFF+t*PX;if(x>sc.scrollLeft+sc.clientWidth-30||x<sc.scrollLeft)sc.scrollLeft=x-30;requestAnimationFrame(tick)}
 function play(from){if(actx)actx.resume();run++;playing=true;lastNar=null;t0=performance.now()-from*1000;$('bPlay').textContent='❚❚ Pause';requestAnimationFrame(tick)}
 function stop(){playing=false;speechSynthesis.cancel();$('bPlay').textContent='▶ Play';P&&(sync(T),syncBuf(T))}
@@ -457,15 +457,25 @@ const ls=$('vcap').value.split('\n').map(x=>x.trim()).filter(Boolean),wt=ls.map(
 ls.forEach((x,i)=>{const dur=wt[i]/sum*d;cl.push(mkText({row:2,start:t,dur,text:x,y:st==='circle'?.82:.45,size:44}));t+=dur});
 P.clips=cl;sel=null;tlr();insp();frame(0);save();toast('Video toiry! Play kore dekhun')};
 
-// export
-$('bExp').onclick=()=>{if(exp)return;stop();const mt=['video/mp4;codecs=avc1','video/webm;codecs=vp9','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
-if(!mt)return toast('Ei browser e export support nei');let st;try{st=cv.captureStream(P.fps||30)}catch{return toast('Canvas export block (CORS image)')}
+// export (high quality: WebM VP9+Opus, optional MP4 H.264+AAC via ffmpeg in desktop app)
+function setRes(S){const a=P.aspect_ratio;let w,h;if(a==='16:9'){h=S;w=Math.round(S*16/9)}else if(a==='1:1')w=h=S;else{w=S;h=Math.round(S*16/9)}cv.width=w&~1;cv.height=h&~1}
+if(window.native)$('fmt').classList.remove('hide');
+$('bExp').onclick=async()=>{if(exp)return;stop();
+const[S,fps,br]=$('qual').value.split(',').map(Number),ff=window.native?$('fmt').value:'webm',
+mt=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+if(!mt)return toast('Ei browser e export support nei');
+setRes(S);frame(0);let st;try{st=cv.captureStream(fps)}catch{size();frame(T);return toast('Canvas export block (CORS image)')}
 if(dst&&P.clips.some(c=>c.kind==='audio'||c._buf))dst.stream.getAudioTracks().forEach(t=>st.addTrack(t));
-exp=true;$('bExp').textContent='Recording...';const rec=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:6e6}),ch=[];
+if(actx)await actx.resume();
+exp=true;$('bExp').textContent='Recording 0%';
+const rec=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:br,audioBitsPerSecond:192000}),ch=[];
 rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
-rec.onstop=()=>{exp=false;$('bExp').textContent='Export';$('bar').firstChild.style.width='0';frame(0);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:mt}));
-a.download=(P.title||'video').replace(/\W+/g,'_')+(mt.includes('mp4')?'.mp4':'.webm');a.click();toast('Export complete')};
-rec.start();onEnd=()=>setTimeout(()=>rec.stop(),300);play(0)};
+rec.onstop=async()=>{const blob=new Blob(ch,{type:'video/webm'}),nm=(P.title||'video').replace(/\W+/g,'_')||'video';exp=false;$('bar').firstChild.style.width='0';size();frame(0);
+if(window.native){$('bExp').textContent=ff==='mp4'?'MP4 convert hocche...':'Saving...';
+try{const r=await window.native.saveVideo(await blob.arrayBuffer(),nm,ff,fps);toast(r.ok?'Save hoyeche: '+r.path:r.canceled?'Save cancel kora hoyeche':'Error: '+r.error)}catch(e){toast('Error: '+e.message)}}
+else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm+'.webm';a.click();toast('Export complete (WebM, voice+music shoho)')}
+$('bExp').textContent='Export'};
+rec.start(1000);onEnd=()=>setTimeout(()=>rec.stop(),400);play(0)};
 
 // init
 let sv=null;try{sv=JSON.parse(localStorage.vsp)}catch{}

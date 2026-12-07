@@ -9,6 +9,9 @@
     "start": "electron .",
     "dist": "electron-builder"
   },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0"
+  },
   "devDependencies": {
     "electron": "^33.0.0",
     "electron-builder": "^25.0.0"
@@ -16,7 +19,8 @@
   "build": {
     "appId": "com.example.videostudio",
     "productName": "Video Studio",
-    "files": ["main.js", "index.html"],
+    "files": ["main.js", "preload.js", "index.html", "package.json", "node_modules/**/*"],
+    "asarUnpack": ["node_modules/ffmpeg-static/**"],
     "win": { "target": ["nsis", "portable"] },
     "mac": { "target": "dmg" },
     "linux": { "target": "AppImage" }
