@@ -52,7 +52,7 @@ textarea{min-height:110px;font:12px/1.4 ui-monospace,monospace;resize:vertical}.
 <h3>2 · SRT load</h3><label>SRT file upload</label><input type="file" id="ss" accept=".srt,.txt"><label>ba SRT paste korun</label><textarea id="srtT" style="min-height:90px"></textarea>
 <div class="row"><button id="bSrt">SRT load</button></div><div id="srtI" class="hint"></div>
 <h3>3 · Claude prompt</h3><label>Topic / context (optional)</label><input id="sto" placeholder="e.g. history documentary">
-<div class="g"><div><label>Style</label><select id="sst"><option>cinematic</option><option>educational</option><option>news</option><option>motivational</option><option>storytelling</option></select></div><div><label>Visuals</label><select id="svz"><option value="idea">Amar nijer image/clip</option><option value="svg">Claude SVG chhobi</option></select></div></div>
+<div class="g"><div><label>Style</label><select id="sst"><option>cinematic</option><option>educational</option><option>news</option><option>motivational</option><option>storytelling</option></select></div><div><label>Visuals</label><select id="svz"><option value="ai">AI image (app nijei toiry korbe)</option><option value="idea">Amar nijer image/clip</option><option value="svg">Claude SVG chhobi</option></select></div></div>
 <label style="display:flex;gap:8px;align-items:center;text-transform:none"><input type="checkbox" id="ssub" checked style="width:auto"> SRT subtitle video te dekhao</label>
 <div class="row"><button class="p" id="bCl">Claude prompt toiry</button><button id="bClC">Copy</button></div>
 <label>Claude er jonno prompt</label><textarea id="cp" readonly style="min-height:100px"></textarea>
@@ -76,12 +76,16 @@ textarea{min-height:110px;font:12px/1.4 ui-monospace,monospace;resize:vertical}.
 <div id="t1" class="hide"><div class="dz" id="dz">Media import korun<br><small>click korun ba file chhere din · image · video · audio</small></div><input type="file" id="up" multiple accept="image/*,video/*,audio/*" class="hide"><div id="bin"></div>
 <div class="row"><button id="bText" class="p">+ Text</button><button id="bCol">+ Color clip</button></div><div class="row"><button id="bSfx">+ Sound effect</button><button id="bMus">+ Music</button></div>
 <label>Pexels API key (auto images)</label><input id="key" type="password" placeholder="optional"><div class="row"><button id="bAuto">Auto-fill images</button></div>
+<h3>AI image</h3><div class="g"><div><label>Provider</label><select id="ip"><option value="poll">Pollinations (free)</option><option value="gem">Gemini (API key)</option></select></div><div><label>Build er por auto</label><select id="iauto"><option value="1">On</option><option value="0">Off</option></select></div></div>
+<label>Gemini API key</label><input id="gmk" type="password" placeholder="Google AI Studio key"><label>Gemini image model</label><input id="gmm" value="gemini-2.5-flash-image">
+<div class="row"><button class="p" id="bGenAll">Generate all images</button></div>
 <p class="hint">Space = play · S = split · Del = delete · Ctrl+Z/Y = undo/redo. Text preview te drag kore move korun. + / - ba Ctrl+scroll = timeline zoom. Media bin theke clip timeline e tene din.</p></div>
 <div id="t2" class="hide"><label>Google TTS API key (AI voice, optional)</label><input id="gk" type="password" placeholder="Cloud Text-to-Speech key">
 <div class="g"><div><label>Voice</label><select id="gv"><option value="bn-IN-Wavenet-A">Bangla (female)</option><option value="bn-IN-Wavenet-B">Bangla (male)</option><option value="en-US-Neural2-C">English (female)</option><option value="en-US-Neural2-D">English (male)</option></select></div><div><label>Speed</label><input id="gr" type="number" value="1" step=".05" min=".7" max="1.4"></div></div>
 <label>Topic</label><input id="topic" value="Bangladesh er Sundarban">
 <div class="g"><div><label>Length (sec, optional)</label><input id="dur" type="number" placeholder="auto"></div><div><label>Language</label><select id="lang"><option>Bangla</option><option>English</option><option>Banglish</option></select></div></div>
 <label>Style</label><select id="style" style="width:100%"><option>cinematic</option><option>educational</option><option>news</option><option>motivational</option></select>
+<label>Images</label><select id="aiv" style="width:100%"><option value="ai">AI image (app nijei toiry korbe)</option><option value="svg">Claude SVG chhobi</option><option value="own">Amar nijer image (idea only)</option></select>
 <div class="row"><button class="p" id="bGen">Create prompt</button><button id="bCopy">Copy</button></div><label>Prompt for Claude</label><textarea id="prompt" readonly></textarea></div>
 <div id="t3" class="hide"><label>Paste Claude JSON</label><textarea id="json" style="min-height:230px"></textarea><div class="row"><button class="p" id="bLoad">Build timeline</button></div><div id="err"></div></div>
 </aside>
@@ -96,7 +100,7 @@ textarea{min-height:110px;font:12px/1.4 ui-monospace,monospace;resize:vertical}.
 <label>Position X</label><input data-k="x" type="range" min="0" max="1" step=".01"><label>Position Y</label><input data-k="y" type="range" min="0" max="1" step=".01"></div>
 <div class="ty media"><h3>Media</h3><div class="g"><div><label>Background</label><input data-k="color" type="color"></div><div><label>Fade (s)</label><input data-k="fade" type="range" min="0" max="1.5" step=".1"></div></div>
 <label>Motion</label><select data-k="motion" style="width:100%"><option>zoom_in</option><option>zoom_out</option><option>pan_left</option><option>pan_right</option><option>none</option></select>
-<label>Image keyword</label><input data-k="keyword"><label>Narration</label><textarea data-k="narration" style="min-height:60px;font:inherit"></textarea><label>SVG image code (edit)</label><textarea data-k="svg" style="min-height:70px;font:11px ui-monospace,monospace"></textarea>
+<label>Image keyword</label><input data-k="keyword"><label>Narration</label><textarea data-k="narration" style="min-height:60px;font:inherit"></textarea><label>AI image prompt (edit)</label><textarea data-k="imgp" style="min-height:70px;font:inherit"></textarea><div class="row"><button id="bGi" class="p">Generate image</button></div><label>SVG image code (edit)</label><textarea data-k="svg" style="min-height:70px;font:11px ui-monospace,monospace"></textarea>
 <label style="display:flex;gap:8px;align-items:center;text-transform:none"><input type="checkbox" id="narr" style="width:auto">Voice preview</label>
 <label>Replace media</label><input type="file" id="rep" accept="image/*,video/*"><div class="row"><button id="bClr">Remove media</button></div></div>
 <div class="ty viz"><h3>Visualizer</h3><div class="g"><div><label>Style</label><select data-k="style"><option>bars</option><option>wave</option><option>circle</option><option>none</option></select></div><div><label>Color</label><input data-k="color" type="color"></div></div><label>Vertical position</label><input data-k="y" type="range" min="0.1" max="0.95" step=".01"></div>
@@ -115,7 +119,7 @@ const SAMPLE={title:"Sundarban",aspect_ratio:"9:16",scenes:[
 {duration_sec:4,narration:"Sundarban holo bishher boro mangrove bon.",on_screen_text:"Sundarban",image_keyword:"sundarban mangrove forest",text_style:{position:"center",color:"#FFFFFF",size:72,animation:"zoom_in"},image_motion:"zoom_in",background_color:"#0B3D2E"},
 {duration_sec:5,narration:"Ekhane royal Bengal tiger bash kore.",on_screen_text:"Royal Bengal Tiger",image_keyword:"bengal tiger",text_style:{position:"bottom",color:"#FFD166",size:54,animation:"slide_up"},image_motion:"pan_left",background_color:"#14532D"},
 {duration_sec:4,narration:"Eta UNESCO World Heritage.",on_screen_text:"UNESCO World Heritage",image_keyword:"river forest delta",text_style:{position:"top",color:"#FFFFFF",size:52,animation:"fade_in"},image_motion:"zoom_out",background_color:"#0F3D4C"}]};
-const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)};
+const toast=(m,ms=2400)=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms)};
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const strip=(k,v)=>k[0]==='_'?undefined:v;
 const save=()=>{try{localStorage.vsp=JSON.stringify(P,strip)}catch{}};
@@ -128,31 +132,38 @@ const mkText=o=>Object.assign({type:'text',row:1,start:0,dur:3,text:'New text',x
 q('.tabs button').forEach(b=>b.onclick=()=>{q('.tabs button').forEach(x=>x.classList.toggle('on',x===b));['t6','t5','t4','t1','t2','t3'].forEach(t=>$(t).classList.toggle('hide',t!==b.dataset.t))});
 
 // AI script -> timeline
-$('bGen').onclick=()=>{const L=$('lang').value,D=$('dur').value.trim(),A=$('ar2').value,vb=A==='16:9'?'0 0 1920 1080':A==='1:1'?'0 0 1080 1080':'0 0 1080 1920';
-const sch=JSON.stringify({title:"string",aspect_ratio:A,music:{mood:"calm|epic|happy|sad|tense|mystery|upbeat",bpm:90,volume:0.25},scenes:[{narration:"string",duration_sec:"optional minimum seconds",on_screen_text:"short text",caption:false,image_svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'">...</svg>',image_keyword:"english keyword",image_motion:"zoom_in|zoom_out|pan_left|pan_right|none",background_color:"#0B3D2E",text_style:{position:"top|center|bottom",color:"#FFFFFF",size:56,animation:"fade_in|slide_up|zoom_in|none"},sfx:[{type:"whoosh",at:0,volume:0.7}]}]});
-$('prompt').value=['Tumi ekjon professional video director, script writer, sound designer ebong SVG illustrator.',
+$('bGen').onclick=()=>{const L=$('lang').value,D=$('dur').value.trim(),A=$('ar2').value,md=$('aiv').value,vb=A==='16:9'?'0 0 1920 1080':A==='1:1'?'0 0 1080 1080':'0 0 1080 1920';
+const sc={narration:"string",duration_sec:"optional minimum seconds",on_screen_text:"short text",caption:false,image_keyword:"english keyword",image_motion:"zoom_in|zoom_out|pan_left|pan_right|none",background_color:"#0B3D2E",text_style:{position:"top|center|bottom",color:"#FFFFFF",size:56,animation:"fade_in|slide_up|zoom_in|none"},sfx:[{type:"whoosh",at:0,volume:0.7}]};
+if(md==='ai')sc.image_prompt="detailed English prompt for an AI image generator";
+if(md==='svg')sc.image_svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'">...</svg>';
+if(md==='own')sc.visual_idea="one-line English description of the image/video clip the editor should place here";
+const sch=JSON.stringify(Object.assign({title:"string",aspect_ratio:A},md==='ai'?{image_style:"one shared art style for all images, in English"}:{},{music:{mood:"calm|epic|happy|sad|tense|mystery|upbeat",bpm:90,volume:0.25},scenes:[sc]}));
+const r3={ai:'3) image_prompt: prottek scene er jonno AI image generator er bistarito English prompt dao (subject, composition, camera angle, lighting, mood). Image er vitore kono text/lekha thakbe na. image_style e shob scene er jonno ekta common art style likho (jemon "cinematic photorealistic, warm golden light, 35mm") jate shob chhobi ek style e hoy. Aspect ratio: '+A+'.',
+svg:'3) image_svg: prottek scene e ekta nijosso flat illustration SVG. viewBox="'+vb+'" rakho, xmlns dao, shudhu shape/path/gradient/circle/rect/polygon use koro. Text, font, <image>, external link ba script dibe na. 2500 character er niche, ujjol rong, subject sposhto.',
+own:'3) visual_idea: editor nijer image/video clip khujbe, tai prottek scene e ki dhoroner visual boshabe seta sposhto kore English e ek line e likho.'}[md];
+$('prompt').value=['Tumi ekjon professional video director, script writer, sound designer ebong visual designer.',
 'Topic: '+$('topic').value,
 'Language: '+L+', Style: '+$('style').value+', Length: '+(D?'proye '+D+' second':'topic er proyojon onujayi tumi nijei thik koro'),
 'Shudhu valid JSON output dao. Kono extra text, explanation ba ``` use korba na.',
 'Schema: '+sch,'Rules:',
 '1) Scene er sonkha ar proti scene er shomoy topic er proyojone tumi thik koro. Fixed 5 ba 8 second dhore nio na. Narration boro hole scene boro, chhoto hole scene chhoto. App narration audio er asol lomba onujayi shomoy nijei thik kore nebe, duration_sec shudhu minimum hint (na dileo hobe).',
 '2) narration: '+L+' e, jeta joto kore bola jay emon shohoj bakyo.',
-'3) image_svg: prottek scene e ekta nijosso flat illustration SVG. viewBox="'+vb+'" rakho, xmlns dao, shudhu shape/path/gradient/circle/rect/polygon use koro. Text, font, <image>, external link ba script dibe na. 2500 character er niche, ujjol rong, subject sposhto.',
+r3,
 '4) sfx: shudhu proyojon hole (scene e 0-3 ta). type shudhu ei gulor ekta: '+Object.keys(SFX).join(', ')+'. at = scene shuru theke koto second pore.',
 '5) music.mood ar bpm topic er mood onujayi.',
 '6) on_screen_text max 6 shobdo. caption true dile narration subtitle hishebe dekhabe.'].join('\n')};
 $('bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);toast('Copied')}catch{$('prompt').select();document.execCommand('copy')}};
 function fromScenes(o){let t=0;const cl=[],ys={top:.16,center:.5,bottom:.84};
-o.scenes.forEach(s=>{const ts=s.text_style||{};cl.push(mkMedia({start:t,dur:s.duration_sec,color:s.background_color||'#111827',motion:s.image_motion||'none',keyword:s.image_keyword||'',narration:s.narration||'',fade:.3}));
+o.scenes.forEach(s=>{const ts=s.text_style||{};cl.push(mkMedia({start:t,dur:s.duration_sec,color:s.background_color||'#111827',motion:s.image_motion||'none',keyword:s.visual_idea||s.image_keyword||'',narration:s.narration||'',fade:.3}));
 if(s.on_screen_text)cl.push(mkText({start:t,dur:s.duration_sec,text:s.on_screen_text,y:ys[ts.position]??.5,size:ts.size||48,color:ts.color||'#FFFFFF',anim:ts.animation||'fade_in'}));t+=s.duration_sec});
 return{title:o.title||'Untitled',aspect_ratio:['9:16','16:9','1:1'].includes(o.aspect_ratio)?o.aspect_ratio:'9:16',fps:30,clips:cl}}
 function parse(txt){txt=txt.trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim();let o;try{o=JSON.parse(txt)}catch(e){return{err:"JSON parse hoyni: "+e.message}}
 if(!Array.isArray(o.scenes)||!o.scenes.length)return{err:"scenes array nei"};
 const bad=o.scenes.findIndex(s=>s.duration_sec!=null&&(typeof s.duration_sec!=='number'||s.duration_sec<=0));if(bad>=0)return{err:`Scene ${bad+1}: duration_sec positive number hote hobe`};
-const ne=o.scenes.findIndex(s=>!s.narration&&!s.on_screen_text&&!s.image_svg&&s.cue_from==null);if(ne>=0)return{err:`Scene ${ne+1}: narration, on_screen_text ba image_svg lagbe`};return{o}}
+const ne=o.scenes.findIndex(s=>!s.narration&&!s.on_screen_text&&!s.image_svg&&!s.image_prompt&&s.cue_from==null);if(ne>=0)return{err:`Scene ${ne+1}: narration, on_screen_text ba image_svg lagbe`};return{o}}
 $('bLoad').onclick=async()=>{const r=parse($('json').value);$('err').textContent='';
 if(r.err){$('err').textContent=r.err;const b=document.createElement('button');b.textContent='Copy fix-request for Claude';b.style.marginTop='8px';b.onclick=()=>{navigator.clipboard.writeText(`Ei JSON e error: ${r.err}\nFix kore shudhu valid JSON dao.`);toast('Copied')};$('err').append(document.createElement('br'),b);return}
-const bt=$('bLoad');bt.disabled=true;try{const p=await (r.o.scenes[0].cue_from!=null?buildSrt(r.o):build(r.o));snap();load(p);toast('Timeline toiry hoyeche')}catch(e){$('err').textContent='Build error: '+e.message}bt.disabled=false};
+const bt=$('bLoad');bt.disabled=true;try{const p=await (r.o.scenes[0].cue_from!=null?buildSrt(r.o):build(r.o));snap();load(p);toast('Timeline toiry hoyeche');await genAll(true)}catch(e){$('err').textContent='Build error: '+e.message}bt.disabled=false};
 
 // project
 function load(p){P=p;sel=null;stop();$('title').value=P.title;$('ar2').value=P.aspect_ratio;size();tlr();insp();frame(0);save()}
@@ -326,8 +337,8 @@ async function build(o){aud();let t=0,useK=!!$('gk').value.trim();const cl=[],ys
 for(let i=0;i<n;i++){const s=o.scenes[i],ts=s.text_style||{};toast(`Scene ${i+1}/${n} toiry hocche...`);let vb=null;
 if(useK&&s.narration){try{vb=await tts(s.narration)}catch(e){toast('Voice error: '+e.message);useK=false}}
 const est=s.narration?Math.max(2.5,s.narration.length/13+.8):3,dur=Math.max(s.duration_sec||0,vb?vb.buf.duration+.7:est);
-const m=mkMedia({start:t,dur,color:s.background_color||'#111827',motion:s.image_motion||'zoom_in',keyword:s.image_keyword||'',narration:s.narration||'',fade:.3});
-if(s.image_svg){m.svg=s.image_svg;setSvg(m)}cl.push(m);
+const m=mkMedia({start:t,dur,color:s.background_color||'#111827',motion:s.image_motion||'zoom_in',keyword:s.visual_idea||s.image_keyword||'',narration:s.narration||'',fade:.3});
+if(s.image_svg){m.svg=s.image_svg;setSvg(m)}if(s.image_prompt)m.imgp=(o.image_style?o.image_style+'. ':'')+s.image_prompt;cl.push(m);
 if(s.on_screen_text)cl.push(mkText({start:t,dur,text:s.on_screen_text,y:ys[ts.position]??.5,size:ts.size||56,color:ts.color||'#FFFFFF',anim:ts.animation||'fade_in'}));
 if(s.caption&&s.narration)cl.push(mkText({row:2,start:t,dur,text:s.narration,y:.9,size:34}));
 if(vb)cl.push({type:'voice',row:3,start:t+.15,dur:vb.buf.duration,offset:0,vol:1,text:s.narration,b64:vb.b64,_buf:vb.buf});
@@ -409,11 +420,11 @@ $('gp').value=['Transcribe the attached audio into an SRT subtitle file.','Rules
 $('sa').onchange=async e=>{const f=e.target.files[0];if(!f)return;SRTAUDIO=f;const d=await new Promise(r=>{const a=new Audio(URL.createObjectURL(f));a.onloadedmetadata=()=>r(a.duration);a.onerror=()=>r(0)});AUDIO_DUR=isFinite(d)?d:0;$('sai').textContent=f.name+(AUDIO_DUR?' · '+fmt(AUDIO_DUR):'');genGP()};
 $('bGem').onclick=async()=>{genGP();try{await navigator.clipboard.writeText($('gp').value)}catch{}toast('Prompt copy hoyeche. Gemini te audio attach kore paste korun');window.open('https://gemini.google.com/app','_blank')};
 $('bGemC').onclick=async()=>{genGP();try{await navigator.clipboard.writeText($('gp').value);toast('Copied')}catch{$('gp').select();document.execCommand('copy')}};
-function genCP(){if(!CUES.length)return toast('Age SRT load korun');const svg=$('svz').value==='svg',A=$('ar2').value,vb=A==='16:9'?'0 0 1920 1080':A==='1:1'?'0 0 1080 1080':'0 0 1080 1920',end=Math.max(CUES[CUES.length-1].end,AUDIO_DUR||0);
+function genCP(){if(!CUES.length)return toast('Age SRT load korun');const svg=$('svz').value==='svg',ai=$('svz').value==='ai',A=$('ar2').value,vb=A==='16:9'?'0 0 1920 1080':A==='1:1'?'0 0 1080 1080':'0 0 1080 1920',end=Math.max(CUES[CUES.length-1].end,AUDIO_DUR||0);
 const srt=CUES.map((c,i)=>(i+1)+'\n'+tsf(c.start)+' --> '+tsf(c.end)+'\n'+c.text).join('\n\n');
 const sc={cue_from:1,cue_to:3,visual_idea:"one-line English description of the image/video clip the editor should place here",image_keyword:"2-3 english words",on_screen_text:"short text or empty",image_motion:"zoom_in|zoom_out|pan_left|pan_right|none",background_color:"#0B3D2E",text_style:{position:"top|center|bottom",color:"#FFFFFF",size:56,animation:"fade_in|slide_up|zoom_in|none"},sfx:[{type:"whoosh",at:0,volume:0.7}]};
-if(svg)sc.image_svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'">...</svg>';
-const sch=JSON.stringify({title:"string",aspect_ratio:A,music:{mood:"calm|epic|happy|sad|tense|mystery|upbeat",bpm:90,volume:0.18},scenes:[sc]});
+if(ai){delete sc.visual_idea;sc.image_prompt='detailed English prompt for an AI image generator'}if(svg)sc.image_svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'">...</svg>';
+const sch=JSON.stringify(Object.assign({title:"string",aspect_ratio:A},ai?{image_style:"one shared art style for all images, in English"}:{},{music:{mood:"calm|epic|happy|sad|tense|mystery|upbeat",bpm:90,volume:0.18},scenes:[sc]}));
 $('cp').value=['Tumi ekjon professional video editor ebong director.','Nicher SRT ta ekta narration audio er subtitle. Ei SRT onujayi video er scene planning koro.',
 'Style: '+$('sst').value+(($('sto').value.trim())?', Topic/context: '+$('sto').value.trim():'')+'. Audio length: proye '+fmt(end)+'.',
 'Shudhu valid JSON output dao. Kono extra text, explanation ba ``` use korba na.','Schema: '+sch,'Rules:',
@@ -424,14 +435,14 @@ $('cp').value=['Tumi ekjon professional video editor ebong director.','Nicher SR
 '5) sfx shudhu proyojon hole (scene e 0-2 ta). type shudhu ei gulor ekta: '+Object.keys(SFX).join(', ')+'. at = scene shuru theke second.',
 '6) music e mood, bpm ar volume (0.15-0.25) dao.','7) background_color scene er mood onujayi dark ar rich hex rong.'
 +(svg?'\n8) image_svg: prottek scene e flat illustration SVG, viewBox="'+vb+'", xmlns dao, shudhu shape/path/gradient use koro, text/font/<image>/external link dibe na, 2500 character er niche.':''),
-'','SRT:',srt].join('\n')}
+'','SRT:',srt].join('\n').replace('\n\nSRT:',(ai?'\n8) image_prompt: prottek scene e AI image generator er jonno bistarito English prompt dao (subject, composition, camera angle, lighting, mood). Image er vitore kono text/lekha thakbe na. image_style e shob scene er jonno ekta common art style likho (jemon "cinematic photorealistic, warm golden light, 35mm") jate shob chhobi ek style e hoy. Aspect ratio: '+A+'.':'')+'\n\nSRT:')}
 $('bCl').onclick=genCP;
 $('bClC').onclick=async()=>{if(!$('cp').value)genCP();if(!$('cp').value)return;try{await navigator.clipboard.writeText($('cp').value);toast('Prompt copy hoyeche. Claude e paste korun')}catch{$('cp').select();document.execCommand('copy')}};
 async function buildSrt(o){if(!CUES.length)throw new Error('Age SRT tab e SRT load korun');aud();
 const N=CUES.length,end=Math.max(CUES[N-1].end,AUDIO_DUR||0),ys={top:.16,center:.3,bottom:.6},
 sc=o.scenes.map(s=>{const a=Math.max(1,Math.min(N,Math.round(+s.cue_from)||1));return{s,a}}).sort((x,y)=>x.a-y.a),cl=[];
 sc.forEach((q,i)=>{const s=q.s,ts=s.text_style||{},t0=i?CUES[q.a-1].start:0,t1=i<sc.length-1?CUES[sc[i+1].a-1].start:end,dur=Math.max(.5,t1-t0);
-const m=mkMedia({start:t0,dur,color:s.background_color||'#111827',motion:s.image_motion||'zoom_in',keyword:s.visual_idea||s.image_keyword||'',fade:.2});if(s.image_svg){m.svg=s.image_svg;setSvg(m)}cl.push(m);
+const m=mkMedia({start:t0,dur,color:s.background_color||'#111827',motion:s.image_motion||'zoom_in',keyword:s.visual_idea||s.image_keyword||'',fade:.2});if(s.image_svg){m.svg=s.image_svg;setSvg(m)}if(s.image_prompt)m.imgp=(o.image_style?o.image_style+'. ':'')+s.image_prompt;cl.push(m);
 if(s.on_screen_text)cl.push(mkText({start:t0,dur,text:s.on_screen_text,y:ys[ts.position]??.3,size:ts.size||56,color:ts.color||'#FFFFFF',anim:ts.animation||'fade_in'}));
 (s.sfx||[]).forEach(x=>{if(SFX[x.type])cl.push({type:'sfx',row:4,start:t0+(+x.at||0),dur:SFX[x.type][0],offset:0,vol:x.volume??.7,sfx:x.type})})});
 if($('ssub').checked)CUES.forEach(c=>cl.push(mkText({row:2,start:c.start,dur:c.end-c.start,text:c.text,y:.86,size:34})));
@@ -443,6 +454,25 @@ genGP();try{const t=localStorage.srt;if(t){$('srtT').value=t;loadSrt(t)}}catch{}
 function putAsset(a,at,row){if(exp)return;stop();snap();const au=a.kind==='audio';
 if(!au&&(row===undefined||row===0)){const g=P.clips.find(x=>x.type==='media'&&!x._el&&at>=x.start&&at<x.start+x.dur);if(g){if(a.kind==='video')g.motion='none';attach(g,a.file);select(g);save();toast('Scene e boshano hoyeche');return g}}
 const c=au?{type:'audio',row:(row>=3&&row<=5)?row:3,start:at,dur:5,offset:0,vol:1}:mkMedia({start:at,motion:a.kind==='video'?'none':'zoom_in'});c._new=1;attach(c,a.file);P.clips.push(c);select(c);save();return c}
+
+// ---------- AI image generation (Pollinations free / Gemini key) ----------
+async function genImg(prompt,seed){const A=P.aspect_ratio,[w,h]=A==='16:9'?[1280,720]:A==='1:1'?[1024,1024]:[720,1280],pv=$('ip').value,ac=new AbortController(),tm=setTimeout(()=>ac.abort(),120000);let blob;
+try{if(pv==='gem'){const k=$('gmk').value.trim(),m=$('gmm').value.trim()||'gemini-2.5-flash-image';if(!k)throw new Error('Gemini API key din');
+const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent?key='+encodeURIComponent(k),{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt+'. Aspect ratio '+A+'. No text or letters in the image.'}]}]})});
+const j=await r.json();if(j.error)throw new Error(j.error.message);const pt=(((j.candidates||[])[0]||{}).content&&j.candidates[0].content.parts||[]).find(x=>x.inlineData||x.inline_data);if(!pt)throw new Error('Gemini image dey ni');
+const d=pt.inlineData||pt.inline_data,bin=atob(d.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);blob=new Blob([u],{type:d.mimeType||d.mime_type||'image/png'})}
+else{const r=await fetch('https://image.pollinations.ai/prompt/'+encodeURIComponent(prompt+', no text, no letters')+'?width='+w+'&height='+h+'&nologo=true&seed='+seed,{signal:ac.signal});if(!r.ok)throw new Error('Pollinations error '+r.status);blob=await r.blob();if(!blob.type.startsWith('image'))throw new Error('Image paoa jayni')}}
+finally{clearTimeout(tm)}
+return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('Image decode hoyni'));im.src=URL.createObjectURL(blob)})}
+async function genFor(c){if(!c.imgp)return false;c.seed=c.seed||Math.floor(Math.random()*1e6);let er;
+for(let a=0;a<2;a++){try{const im=await genImg(c.imgp,c.seed);c._el=im;c.kind='image';c.svg='';tlr();frame(T);return true}catch(e){er=e;if($('ip').value==='gem')break}}
+toast('Image error: '+er.message,6000);return false}
+async function genAll(auto){if(auto&&$('iauto').value!=='1')return;const ms=P.clips.filter(c=>c.type==='media'&&c.imgp&&!c._el);if(!ms.length){if(!auto)toast('Kono image prompt nei');return}let n=0;
+for(let i=0;i<ms.length;i++){toast(`AI image ${i+1}/${ms.length} toiry hocche...`,90000);if(await genFor(ms[i]))n++;else if(i===0)return}
+save();toast(n+'/'+ms.length+' ta image toiry hoyeche',4000)}
+$('bGenAll').onclick=()=>genAll(false);
+$('bGi').onclick=async()=>{if(!sel||sel.type!=='media')return;snap();sel.seed=Math.floor(Math.random()*1e6);toast('Image toiry hocche...',90000);if(await genFor(sel)){save();toast('Image toiry hoyeche')}};
+['ip','iauto','gmk','gmm'].forEach(id=>{const e=$(id);try{if(localStorage[id])e.value=localStorage[id]}catch{}e.onchange=()=>{try{localStorage[id]=e.value}catch{}}});
 
 // audio -> video
 $('bAV').onclick=async()=>{const f=$('av').files[0];if(!f)return toast('Age audio file din');
@@ -460,6 +490,7 @@ P.clips=cl;sel=null;tlr();insp();frame(0);save();toast('Video toiry! Play kore d
 // export (high quality: WebM VP9+Opus, optional MP4 H.264+AAC via ffmpeg in desktop app)
 function setRes(S){const a=P.aspect_ratio;let w,h;if(a==='16:9'){h=S;w=Math.round(S*16/9)}else if(a==='1:1')w=h=S;else{w=S;h=Math.round(S*16/9)}cv.width=w&~1;cv.height=h&~1}
 if(window.native)$('fmt').classList.remove('hide');
+const EXL=window.native?'Export':'Export WebM';$('bExp').textContent=EXL;
 $('bExp').onclick=async()=>{if(exp)return;stop();
 const[S,fps,br]=$('qual').value.split(',').map(Number),ff=window.native?$('fmt').value:'webm',
 mt=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
@@ -472,12 +503,12 @@ const rec=new MediaRecorder(st,{mimeType:mt,videoBitsPerSecond:br,audioBitsPerSe
 rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
 rec.onstop=async()=>{const blob=new Blob(ch,{type:'video/webm'}),nm=(P.title||'video').replace(/\W+/g,'_')||'video';exp=false;$('bar').firstChild.style.width='0';size();frame(0);
 if(window.native){$('bExp').textContent=ff==='mp4'?'MP4 convert hocche...':'Saving...';
-try{const r=await window.native.saveVideo(await blob.arrayBuffer(),nm,ff,fps);toast(r.ok?'Save hoyeche: '+r.path:r.canceled?'Save cancel kora hoyeche':'Error: '+r.error)}catch(e){toast('Error: '+e.message)}}
-else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm+'.webm';a.click();toast('Export complete (WebM, voice+music shoho)')}
-$('bExp').textContent='Export'};
+try{const r=await window.native.saveVideo(await blob.arrayBuffer(),nm,ff,fps);toast(r.ok?'Save hoyeche ('+ff.toUpperCase()+'): '+r.path+(ff==='webm'?'. WebM Windows Movies & TV te chole na, VLC e chalan ba MP4 bachun':''):r.canceled?'Save cancel kora hoyeche':'Error: '+r.error,r.ok&&ff==='webm'?9000:6000)}catch(e){toast('Error: '+e.message)}}
+else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm+'.webm';a.click();toast('WebM save hoyeche. Eta Windows Movies & TV te chole na. VLC ba Chrome e chalan. MP4 chaile Desktop app e export korun.',9000)}
+$('bExp').textContent=EXL};
 rec.start(1000);onEnd=()=>setTimeout(()=>rec.stop(),400);play(0)};
 
 // init
 let sv=null;try{sv=JSON.parse(localStorage.vsp)}catch{}
-load(sv&&Array.isArray(sv.clips)&&sv.clips.length?sv:fromScenes(SAMPLE));$('bGen').click();rehydrate();
+load(sv&&Array.isArray(sv.clips)&&sv.clips.length?sv:fromScenes(SAMPLE));$('bGen').click();rehydrate().then(()=>{if($('ip').value==='poll')genAll(true)});
 </script></body></html>
